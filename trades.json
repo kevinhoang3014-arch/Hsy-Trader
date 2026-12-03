@@ -1,11 +1,11 @@
 {
   "trader_first_name": "Kevin",
   "trader_last_name": "Hoang",
-  "timestamp": "2026-12-03T02:04:00Z",
+  "timestamp": "2026-12-03T02:29:03Z",
   "trader": "Kevin Hoang",
   "system": "Kevin Hoang Earnings-Drift Trading System",
   "course": "CIS 3100 - Cal Poly Pomona",
-  "updated_utc": "2026-12-03T02:04:00Z",
+  "updated_utc": "2026-12-03T02:29:03Z",
   "data_source": "Yahoo Finance daily closes",
   "summary": {
     "total_trades": 1,
@@ -25,21 +25,14 @@
       "trade_ids": [
         "HSY-Q3-2026"
       ],
-      "pnl_usd": 110.85
+      "pnl_usd": 166.27
     },
     {
-      "name": "Maria Lopez",
+      "name": "Pablo Aguilar Bautista",
       "trade_ids": [
         "HSY-Q3-2026"
       ],
-      "pnl_usd": 110.85
-    },
-    {
-      "name": "David Chen",
-      "trade_ids": [
-        "HSY-Q3-2026"
-      ],
-      "pnl_usd": 110.85
+      "pnl_usd": 166.27
     }
   ],
   "trades": [
@@ -53,8 +46,7 @@
       "allocation_usd": 10000.0,
       "customers": [
         "Kevin Hoang",
-        "Maria Lopez",
-        "David Chen"
+        "Pablo Aguilar Bautista"
       ],
       "prior_close": 162.41,
       "signal_move_pct": -2.13,
