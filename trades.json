@@ -1,0 +1,23 @@
+{
+  "trader_first_name": "Kevin",
+  "trader_last_name": "Hoang",
+  "timestamp": "2026-12-03T01:43:09Z",
+  "trader": "Kevin Hoang",
+  "system": "Kevin Hoang Earnings-Drift Trading System",
+  "course": "CIS 3100 - Cal Poly Pomona",
+  "data_source": "Not loaded yet - run the Update trades.json workflow",
+  "summary": {
+    "total_trades": 0,
+    "done": 0,
+    "not_done": 0,
+    "capital_allocated_usd": 0,
+    "capital_at_risk_usd": 0,
+    "realized_pnl_usd": 0,
+    "unrealized_pnl_usd": 0,
+    "sharpe_ratio": null,
+    "sortino_ratio": null
+  },
+  "customers": [],
+  "trades": [],
+  "updated_utc": "2026-12-03T01:43:09Z"
+}

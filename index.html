@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kevin Hoang – Trading System</title>
+<style>
+  :root { --bg:#0f1115; --card:#181b22; --line:#2a2f3a; --text:#e8eaed; --mute:#9aa0aa; --green:#22c55e; --red:#ef4444; --amber:#f59e0b; --blue:#3b82f6; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); }
+  header { padding:24px 28px 8px; }
+  h1 { margin:0; font-size:22px; } .sub { color:var(--mute); font-size:13px; margin-top:4px; }
+  main { padding:12px 28px 40px; max-width:1100px; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:16px 0 24px; }
+  .kpi { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px; }
+  .kpi .l { color:var(--mute); font-size:12px; text-transform:uppercase; letter-spacing:.04em; }
+  .kpi .v { font-size:22px; font-weight:600; margin-top:6px; font-variant-numeric:tabular-nums; }
+  .trade { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; margin-bottom:16px; }
+  .top { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+  .sym { font-size:20px; font-weight:700; } .muted { color:var(--mute); font-size:13px; }
+  .badge { padding:6px 12px; border-radius:999px; font-weight:700; font-size:14px; }
+  .done { background:rgba(34,197,94,.15); color:var(--green); } .notdone { background:rgba(245,158,11,.15); color:var(--amber); }
+  .bar { height:14px; background:#262a33; border-radius:999px; overflow:hidden; margin:14px 0 6px; }
+  .fill { height:100%; border-radius:999px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:10px; margin-top:14px; }
+  .grid div { font-size:13px; } .grid b { display:block; font-size:16px; margin-top:2px; font-variant-numeric:tabular-nums; }
+  .pos { color:var(--green); } .neg { color:var(--red); }
+  svg { width:100%; height:160px; margin-top:14px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; } th,td { text-align:left; padding:8px; border-bottom:1px solid var(--line); }
+  th { color:var(--mute); font-weight:500; } a { color:var(--blue); }
+  h2 { font-size:16px; margin:28px 0 10px; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">Trading System</h1>
+  <div class="sub" id="sub">Loading…</div>
+</header>
+<main>
+  <div class="kpis" id="kpis"></div>
+  <div id="trades"></div>
+  <h2>Customers / Investors</h2>
+  <table id="cust"><thead><tr><th>Name</th><th>Trades</th><th>P&amp;L share</th></tr></thead><tbody></tbody></table>
+  <h2>Web service</h2>
+  <p class="muted">Live JSON for ERP / CRM systems: <a href="trades.json" id="jsonlink">trades.json</a></p>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const money = v => v == null ? "–" : (v < 0 ? "-$" : "$") + Math.abs(v).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+const pct = v => v == null ? "–" : (v > 0 ? "+" : "") + v.toFixed(2) + "%";
+const cls = v => v > 0 ? "pos" : v < 0 ? "neg" : "";
+const num = v => v == null ? "n/a" : v.toFixed(2);
+
+function chart(t) {
+  const h = t.price_history || []; if (h.length < 2) return "";
+  const vals = h.map(p => p.close).concat([t.target_price, t.stop_price]);
+  const lo = Math.min(...vals) * 0.995, hi = Math.max(...vals) * 1.005, W = 1000, H = 160;
+  const x = i => i / (h.length - 1) * W, y = v => H - (v - lo) / (hi - lo) * H;
+  const line = (v, c, lab) => `<line x1="0" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="${c}" stroke-dasharray="6 5" stroke-width="1.5"/><text x="${W-4}" y="${y(v)-4}" fill="${c}" font-size="13" text-anchor="end">${lab} ${money(v)}</text>`;
+  const path = h.map((p,i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(p.close).toFixed(1)).join(" ");
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${line(t.target_price,"#22c55e","Target")}${line(t.entry_price,"#9aa0aa","Entry")}${line(t.stop_price,"#ef4444","Stop")}<path d="${path}" fill="none" stroke="#3b82f6" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>`;
+}
+
+function render(d) {
+  $("#title").textContent = d.system;
+  $("#sub").textContent = `${d.trader} · ${d.course} · Prices: ${d.data_source} · Updated ${new Date(d.updated_utc).toLocaleString()}`;
+  const s = d.summary;
+  const k = [["Trades", s.total_trades], ["Done", s.done], ["Not done", s.not_done],
+    ["Capital at risk", money(s.capital_at_risk_usd)], ["Realized P&L", `<span class="${cls(s.realized_pnl_usd)}">${money(s.realized_pnl_usd)}</span>`],
+    ["Unrealized P&L", `<span class="${cls(s.unrealized_pnl_usd)}">${money(s.unrealized_pnl_usd)}</span>`],
+    ["Sharpe", num(s.sharpe_ratio)], ["Sortino", num(s.sortino_ratio)]];
+  $("#kpis").innerHTML = k.map(([l,v]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div></div>`).join("");
+
+  $("#trades").innerHTML = d.trades.map(t => {
+    const done = t.status === "DONE";
+    const prog = t.progress_pct ?? 0, w = Math.max(0, Math.min(100, prog));
+    const color = prog >= 0 ? "var(--green)" : "var(--red)";
+    const result = t.state === "CLOSED" ? `${t.exit_reason} on ${t.exit_date} at ${money(t.exit_price)}` : t.state === "OPEN" ? `Open · last ${money(t.current_price)} (${t.last_price_date})` : (t.exit_reason || t.note || t.state);
+    return `<div class="trade">
+      <div class="top"><div><span class="sym">${t.symbol}</span> <span class="muted">${t.exchange} · ${t.trade_id}</span>
+        <div class="muted">${t.entry_rule}</div><div class="muted">Research: ${t.research_source}</div></div>
+        <span class="badge ${done ? "done" : "notdone"}">${done ? "DONE" : "NOT DONE"} · ${prog.toFixed(0)}%</span></div>
+      <div class="bar"><div class="fill" style="width:${w}%;background:${color}"></div></div>
+      <div class="muted">${result}</div>
+      <div class="grid">
+        <div>Entry<b>${money(t.entry_price)}</b><span class="muted">${t.entry_date || ""}</span></div>
+        <div>Target<b>${money(t.target_price)}</b></div><div>Stop<b>${money(t.stop_price)}</b></div>
+        <div>Return<b class="${cls(t.return_pct)}">${pct(t.return_pct)}</b></div>
+        <div>P&amp;L<b class="${cls(t.pnl_usd)}">${money(t.pnl_usd)}</b><span class="muted">on ${money(t.allocation_usd)}</span></div>
+        <div>Sharpe / Sortino<b>${num(t.sharpe_ratio)} / ${num(t.sortino_ratio)}</b></div>
+      </div>${chart(t)}</div>`;
+  }).join("");
+
+  $("#cust tbody").innerHTML = d.customers.map(c =>
+    `<tr><td>${c.name}</td><td>${c.trade_ids.join(", ")}</td><td class="${cls(c.pnl_usd)}">${money(c.pnl_usd)}</td></tr>`).join("");
+}
+
+fetch("trades.json?_=" + Date.now()).then(r => r.json()).then(render)
+  .catch(e => { $("#sub").textContent = "Could not load trades.json: " + e; });
+</script>
+</body>
+</html>

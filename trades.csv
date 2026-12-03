@@ -1,0 +1,2 @@
+trade_id,symbol,exchange,research_source,signal_date,entry_date,entry_rule,target_pct,stop_pct,hold_days,allocation_usd,customers,doi
+HSY-Q3-2026,HSY,NYSE,Kevin Hoang - HSY Q3 Earnings Dip notebook,2026-10-29,2026-10-29,Buy at earnings-day close only if HSY closes down,3,3,20,10000,Kevin Hoang;Maria Lopez;David Chen,KH-HSY-Q3-2026 (HSY_Hershey_Cocoa_Earnings_Kevin_Hoang.ipynb)
