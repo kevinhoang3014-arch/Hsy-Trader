@@ -1,23 +1,120 @@
 {
   "trader_first_name": "Kevin",
   "trader_last_name": "Hoang",
-  "timestamp": "2026-12-03T01:43:09Z",
+  "timestamp": "2026-12-03T02:04:00Z",
   "trader": "Kevin Hoang",
   "system": "Kevin Hoang Earnings-Drift Trading System",
   "course": "CIS 3100 - Cal Poly Pomona",
-  "data_source": "Not loaded yet - run the Update trades.json workflow",
+  "updated_utc": "2026-12-03T02:04:00Z",
+  "data_source": "Yahoo Finance daily closes",
   "summary": {
-    "total_trades": 0,
-    "done": 0,
+    "total_trades": 1,
+    "done": 1,
     "not_done": 0,
-    "capital_allocated_usd": 0,
-    "capital_at_risk_usd": 0,
-    "realized_pnl_usd": 0,
-    "unrealized_pnl_usd": 0,
-    "sharpe_ratio": null,
-    "sortino_ratio": null
+    "capital_allocated_usd": 10000.0,
+    "capital_at_risk_usd": 0.0,
+    "realized_pnl_usd": 332.54,
+    "unrealized_pnl_usd": 0.0,
+    "sharpe_ratio": 3.384,
+    "sortino_ratio": null,
+    "ratio_note": "Annualized from daily portfolio returns since first entry (0% on days in cash); risk-free rate = 0. Sortino is null when there have been no losing days (undefined)."
   },
-  "customers": [],
-  "trades": [],
-  "updated_utc": "2026-12-03T01:43:09Z"
+  "customers": [
+    {
+      "name": "Kevin Hoang",
+      "trade_ids": [
+        "HSY-Q3-2026"
+      ],
+      "pnl_usd": 110.85
+    },
+    {
+      "name": "Maria Lopez",
+      "trade_ids": [
+        "HSY-Q3-2026"
+      ],
+      "pnl_usd": 110.85
+    },
+    {
+      "name": "David Chen",
+      "trade_ids": [
+        "HSY-Q3-2026"
+      ],
+      "pnl_usd": 110.85
+    }
+  ],
+  "trades": [
+    {
+      "trade_id": "HSY-Q3-2026",
+      "symbol": "HSY",
+      "exchange": "NYSE",
+      "research_source": "Kevin Hoang - HSY Q3 Earnings Dip notebook",
+      "entry_rule": "Buy at earnings-day close only if HSY closes down",
+      "signal_date": "2026-10-29",
+      "allocation_usd": 10000.0,
+      "customers": [
+        "Kevin Hoang",
+        "Maria Lopez",
+        "David Chen"
+      ],
+      "prior_close": 162.41,
+      "signal_move_pct": -2.13,
+      "status": "DONE",
+      "state": "CLOSED",
+      "exit_reason": "TARGET HIT",
+      "entry_date": "2026-10-29",
+      "entry_price": 158.94,
+      "target_price": 163.71,
+      "stop_price": 154.18,
+      "current_price": 175.68,
+      "last_price_date": "2026-12-01",
+      "exit_date": "2026-10-30",
+      "exit_price": 164.23,
+      "mark_price": 164.23,
+      "return_pct": 3.33,
+      "progress_pct": 100.0,
+      "distance_to_target_pct": 0.0,
+      "shares": 62.915,
+      "pnl_usd": 332.54,
+      "sharpe_ratio": 3.384,
+      "sortino_ratio": null,
+      "first_day_return_pct": 3.33,
+      "price_history": [
+        {
+          "date": "2026-10-22",
+          "close": 174.18
+        },
+        {
+          "date": "2026-10-23",
+          "close": 168.23
+        },
+        {
+          "date": "2026-10-26",
+          "close": 166.83
+        },
+        {
+          "date": "2026-10-27",
+          "close": 163.14
+        },
+        {
+          "date": "2026-10-28",
+          "close": 162.41
+        },
+        {
+          "date": "2026-10-29",
+          "close": 158.94
+        },
+        {
+          "date": "2026-10-30",
+          "close": 164.23
+        }
+      ],
+      "ticker": "HSY",
+      "start_date": "2026-10-29",
+      "start_price": 158.94,
+      "end_date": "2026-10-30",
+      "doi": "KH-HSY-Q3-2026 (HSY_Hershey_Cocoa_Earnings_Kevin_Hoang.ipynb)",
+      "initiation_status_metric": 3.33,
+      "pct_diff_current_vs_target": 0.32
+    }
+  ]
 }
