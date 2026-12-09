@@ -1,11 +1,11 @@
 {
   "trader_first_name": "Kevin",
   "trader_last_name": "Hoang",
-  "timestamp": "2026-12-09T19:27:07Z",
+  "timestamp": "2026-12-09T23:27:39Z",
   "trader": "Kevin Hoang",
   "system": "Kevin Hoang Earnings-Drift Trading System",
   "course": "CIS 3100 - Cal Poly Pomona",
-  "updated_utc": "2026-12-09T19:27:07Z",
+  "updated_utc": "2026-12-09T23:27:39Z",
   "data_source": "Yahoo Finance daily closes",
   "summary": {
     "total_trades": 1,
@@ -57,7 +57,7 @@
       "entry_price": 158.94,
       "target_price": 163.71,
       "stop_price": 154.18,
-      "current_price": 176.52,
+      "current_price": 178.28,
       "last_price_date": "2026-12-09",
       "exit_date": "2026-10-30",
       "exit_price": 164.23,
