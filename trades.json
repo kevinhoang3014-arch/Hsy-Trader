@@ -1,11 +1,11 @@
 {
   "trader_first_name": "Kevin",
   "trader_last_name": "Hoang",
-  "timestamp": "2026-12-10T23:40:09Z",
+  "timestamp": "2026-12-11T15:52:55Z",
   "trader": "Kevin Hoang",
   "system": "Kevin Hoang Earnings-Drift Trading System",
   "course": "CIS 3100 - Cal Poly Pomona",
-  "updated_utc": "2026-12-10T23:40:09Z",
+  "updated_utc": "2026-12-11T15:52:55Z",
   "data_source": "Yahoo Finance daily closes",
   "summary": {
     "total_trades": 1,
@@ -15,7 +15,7 @@
     "capital_at_risk_usd": 0.0,
     "realized_pnl_usd": 332.54,
     "unrealized_pnl_usd": 0.0,
-    "sharpe_ratio": 2.948,
+    "sharpe_ratio": 2.898,
     "sortino_ratio": null,
     "ratio_note": "Annualized from daily portfolio returns since first entry (0% on days in cash); risk-free rate = 0. Sortino is null when there have been no losing days (undefined)."
   },
@@ -57,8 +57,8 @@
       "entry_price": 158.94,
       "target_price": 163.71,
       "stop_price": 154.18,
-      "current_price": 178.69,
-      "last_price_date": "2026-12-10",
+      "current_price": 181.58,
+      "last_price_date": "2026-12-11",
       "exit_date": "2026-10-30",
       "exit_price": 164.23,
       "mark_price": 164.23,
@@ -67,7 +67,7 @@
       "distance_to_target_pct": 0.0,
       "shares": 62.915,
       "pnl_usd": 332.54,
-      "sharpe_ratio": 2.948,
+      "sharpe_ratio": 2.898,
       "sortino_ratio": null,
       "first_day_return_pct": 3.33,
       "price_history": [
