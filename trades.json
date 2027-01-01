@@ -1,11 +1,11 @@
 {
   "trader_first_name": "Kevin",
   "trader_last_name": "Hoang",
-  "timestamp": "2027-01-01T15:02:15Z",
+  "timestamp": "2027-01-01T19:05:01Z",
   "trader": "Kevin Hoang",
   "system": "Kevin Hoang Earnings-Drift Trading System",
   "course": "CIS 3100 - Cal Poly Pomona",
-  "updated_utc": "2027-01-01T15:02:15Z",
+  "updated_utc": "2027-01-01T19:05:01Z",
   "data_source": "Yahoo Finance daily closes",
   "summary": {
     "total_trades": 1,
